@@ -1,1 +1,1 @@
-export const DB_NAME="You-Tube"
+export const DB_NAME = "You-Tube";

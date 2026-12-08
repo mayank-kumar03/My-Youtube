@@ -1,48 +1,24 @@
-// require('dotenv').config({path: './env'})
-import dotenv from "dotenv"
+// must be the first import: loads .env before any other module reads process.env
+import "./config/env.js";
 import connectDB from "./db/index.js";
- import {app} from './app.js'
-dotenv.config({
-    path: './.env'
-})
+import { app } from "./app.js";
 
-
+const PORT = process.env.PORT || 8000;
 
 connectDB()
-// after connecting a data base it return some promises also
-.then(() => { // succesful data connection
-    app.listen(process.env.PORT || 8000, () => {
-        console.log(`⚙️ Server is running at port : ${process.env.PORT}`);
-    })
-})
-.catch((err) => {
+  // after connecting a data base it return some promises also
+  .then(() => {
+    // succesful data connection
+    const server = app.listen(PORT, "0.0.0.0", () => {
+      console.log(`⚙️ Server is running at port : ${PORT}`);
+    });
+
+    server.on("error", (error) => {
+      console.log("Server error: ", error);
+      process.exit(1);
+    });
+  })
+  .catch((err) => {
     console.log("MONGO db connection failed !!! ", err);
-})
-
-
-
-
-
-
-/*
-import express from "express"
-const app = express()
-( async () => {
-    try {
-        await mongoose.connect(`${process.env.MONGODB_URI}/${DB_NAME}`)
-        app.on("errror", (error) => {
-            console.log("ERRR: ", error);
-            throw error
-        })
-
-        app.listen(process.env.PORT, () => {
-            console.log(`App is listening on port ${process.env.PORT}`);
-        })
-
-    } catch (error) {
-        console.error("ERROR: ", error)
-        throw err
-    }
-})()
-
-*/
+    process.exit(1);
+  });
