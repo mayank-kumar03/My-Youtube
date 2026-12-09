@@ -326,7 +326,7 @@ Create a `.env` in the project root. **Never commit it** (it's already in `.giti
 | Variable | Example | Purpose |
 |---|---|---|
 | `PORT` | `8000` | Local port (Render sets its own) |
-| `MONGODB_URI` | `mongodb+srv://user:pass@cluster.mongodb.net` | Database connection |
+| `MONGODB_URI` | ` ` | Database connection |
 | `CORS_ORIGIN` | `https://mk-video-wall.netlify.app` | Extra allowed frontends, comma-separated |
 | `ACCESS_TOKEN_SECRET` | long random string | Signs access tokens |
 | `ACCESS_TOKEN_EXPIRY` | `1d` | |
